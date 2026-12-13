@@ -25,7 +25,7 @@ class TradingStrategy(Strategy):
         # QQQ / GLD RELATIVE-STRENGTH SIGNAL
         # ==================================================
 
-        self.RATIO_FAST_EMA = 5
+        self.RATIO_FAST_EMA = 10
         self.RATIO_SLOW_SMA = 50
 
         self.TREND_SMA = 200
@@ -38,7 +38,7 @@ class TradingStrategy(Strategy):
         self.RATIO_FULL_STRENGTH = 0.025
 
         # Tactical allocation limits.
-        self.MAX_TILT_WEIGHT = 0.05
+        self.MAX_TILT_WEIGHT = 0.1
         self.TILT_INCREMENT = 0.01
 
         # ==================================================
