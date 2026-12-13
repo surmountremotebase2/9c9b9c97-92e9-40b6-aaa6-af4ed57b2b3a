@@ -16,8 +16,8 @@ class TradingStrategy(Strategy):
             "VTI": 0.20,
             "VXUS": 0.10,
             "SPLV": 0.10,
-            "IEF": 0.10,
-            "BND": 0.05,
+            "IEF": 0.05,
+            "BND": 0.10,
             "GLD": 0.10,
             "BIL": 0.35,
         }
