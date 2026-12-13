@@ -22,7 +22,7 @@ class TradingStrategy(Strategy):
         }
 
         # ==================================================
-        # QQQ / GLD RELATIVE-STRENGTH SIGNAL
+        # SPY / GLD RELATIVE-STRENGTH SIGNAL
         # ==================================================
 
         self.RATIO_FAST_EMA = 10
@@ -55,7 +55,7 @@ class TradingStrategy(Strategy):
         # DATA CONFIGURATION
         # ==================================================
 
-        self.ROTATION_ASSETS = ["QQQ", "GLD"]
+        self.ROTATION_ASSETS = ["SPY", "GLD"]
 
         self.tickers = list(dict.fromkeys(
             list(self.base_weights.keys())
@@ -123,13 +123,13 @@ class TradingStrategy(Strategy):
         return prices
 
     # ==================================================
-    # QQQ / GLD RATIO AND TACTICAL TILT
+    # SPY / GLD RATIO AND TACTICAL TILT
     # ==================================================
 
     def _calculate_ratio_tilt(self, prices):
 
         ratio_prices = prices[
-            ["QQQ", "GLD"]
+            ["SPY", "GLD"]
         ].dropna()
 
         minimum_bars = self.TREND_SMA + self.SIGNAL_CONFIRMATION
@@ -137,11 +137,11 @@ class TradingStrategy(Strategy):
         if len(ratio_prices) < minimum_bars:
             return None, 0.0, None
 
-        qqq = ratio_prices["QQQ"]
+        spy = ratio_prices["SPY"]
         gld = ratio_prices["GLD"]
 
         # Relative-strength ratio.
-        ratio = qqq / gld
+        ratio = spy / gld
 
         # Fast and slow ratio indicators.
         ratio_ema = ratio.ewm(
@@ -155,7 +155,7 @@ class TradingStrategy(Strategy):
         ).mean()
 
         # Long-term price trends.
-        qqq_sma = qqq.rolling(
+        spy_sma = spy.rolling(
             window=self.TREND_SMA
         ).mean()
 
@@ -169,9 +169,9 @@ class TradingStrategy(Strategy):
         ) - 1.0
 
         # Confirm both relative strength and price trend.
-        qqq_conditions = (
+        spy_conditions = (
             (ratio_spread > self.RATIO_DEADBAND)
-            & (qqq > qqq_sma)
+            & (spy > spy_sma)
         )
 
         gld_conditions = (
@@ -185,8 +185,8 @@ class TradingStrategy(Strategy):
             return None, 0.0, None
 
         # Require the signal to persist for consecutive sessions.
-        qqq_confirmed = (
-            qqq_conditions.tail(
+        spy_confirmed = (
+            spy_conditions.tail(
                 self.SIGNAL_CONFIRMATION
             ).all()
         )
@@ -199,10 +199,10 @@ class TradingStrategy(Strategy):
 
         selected_asset = None
 
-        # QQQ relative-strength regime.
-        if qqq_confirmed:
+        # SPY relative-strength regime.
+        if spy_confirmed:
 
-            selected_asset = "QQQ"
+            selected_asset = "SPY"
 
             signal_strength = (
                 last_spread - self.RATIO_DEADBAND
