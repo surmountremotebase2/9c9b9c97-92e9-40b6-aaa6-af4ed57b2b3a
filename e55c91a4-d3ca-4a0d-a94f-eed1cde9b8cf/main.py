@@ -13,8 +13,8 @@ class TradingStrategy(Strategy):
         # ==================================================
 
         self.base_weights = {
-            "BIL": 0.50,
-            "VTI": 0.20,
+            "BIL": 0.40,
+            "VTI": 0.30,
             "IEF": 0.10,
             "BND": 0.05,
             "GLD": 0.10,
@@ -25,7 +25,7 @@ class TradingStrategy(Strategy):
         # QQQ / GLD RELATIVE-STRENGTH SIGNAL
         # ==================================================
 
-        self.RATIO_FAST_EMA = 10
+        self.RATIO_FAST_EMA = 5
         self.RATIO_SLOW_SMA = 50
 
         self.TREND_SMA = 200
