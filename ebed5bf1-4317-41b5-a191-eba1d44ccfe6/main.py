@@ -37,8 +37,8 @@ class TradingStrategy(Strategy):
         self.RATIO_FULL_STRENGTH = 0.025
 
         # Moderate tactical exposure.
-        self.MAX_TILT_WEIGHT = 0.25
-        self.TILT_INCREMENT = 0.05
+        self.MAX_TILT_WEIGHT = 0.40
+        self.TILT_INCREMENT = 0.10
 
         # ==================================================
         # PORTFOLIO VOLATILITY CONTROL
